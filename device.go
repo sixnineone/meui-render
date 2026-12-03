@@ -5,7 +5,7 @@ import (
 	"sync"
 
 	. "github.com/sixnineone/meui/graphics"
-	"github.com/sixnineone/mobilegles"
+	mobilegles "github.com/sixnineone/meui-render-gl"
 )
 
 func init() { RegisterDeviceFactory(New) }
