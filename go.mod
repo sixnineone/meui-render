@@ -10,7 +10,7 @@ require (
 	github.com/ebitengine/purego v0.11.1 // indirect
 	github.com/golang/freetype v0.0.0-20170609003504-e2365dfdc4a0 // indirect
 	github.com/llgcode/draw2d v0.0.0-20260213073409-1c39bbefe083 // indirect
-	github.com/sixnineone/meui-render-gl v0.3.4
+	github.com/sixnineone/meui-render-gl v0.3.6
 	github.com/sixnineone/meui-sdl v0.1.5 // indirect
 	golang.org/x/image v0.41.0 // indirect
 )
