@@ -2,7 +2,6 @@ package render
 
 import (
 	"math"
-	"os"
 	"strings"
 	"sync"
 
@@ -356,6 +355,7 @@ func (d *mobileglesDevice) drawScaledText(text string, x, y float32, f Font, p *
 	if scale := fontScaleForMatrix(Matrix(d.c.GetMatrix())); scale > 1.001 {
 		f = scaledFont(f, f.Size()*scale)
 	}
+	f = f.ForText(text)
 	mf := mgFont(f)
 	if mf == nil || mf.Face() == nil {
 		return
@@ -364,7 +364,7 @@ func (d *mobileglesDevice) drawScaledText(text string, x, y float32, f Font, p *
 	// Opt-in until glyph-ID layout (width/caret/selection) is wired too:
 	// shaped drawing with rune-based layout would put text in the right
 	// place but report the wrong extents.
-	if os.Getenv("MEUI_SHAPED_TEXT") == "1" {
+	if ShouldShapeText(text) {
 		lines := strings.Split(text, "\n")
 		lineH := f.LineHeight()
 		for i, line := range lines {

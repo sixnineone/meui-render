@@ -2,7 +2,7 @@ module github.com/sixnineone/meui-render
 
 go 1.25.0
 
-require github.com/sixnineone/meui v0.5.19
+require github.com/sixnineone/meui v0.5.24
 
 require github.com/go-text/typesetting v0.3.5 // indirect
 
