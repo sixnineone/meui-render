@@ -2,10 +2,12 @@ package render
 
 import (
 	"math"
+	"os"
+	"strings"
 	"sync"
 
-	. "github.com/sixnineone/meui/graphics"
 	mobilegles "github.com/sixnineone/meui-render-gl"
+	. "github.com/sixnineone/meui/graphics"
 )
 
 func init() { RegisterDeviceFactory(New) }
@@ -358,7 +360,28 @@ func (d *mobileglesDevice) drawScaledText(text string, x, y float32, f Font, p *
 	if mf == nil || mf.Face() == nil {
 		return
 	}
-	d.c.DrawText(text, x, y, mf, mgPaint(p))
+	mp := mgPaint(p)
+	// Opt-in until glyph-ID layout (width/caret/selection) is wired too:
+	// shaped drawing with rune-based layout would put text in the right
+	// place but report the wrong extents.
+	if os.Getenv("MEUI_SHAPED_TEXT") == "1" {
+		lines := strings.Split(text, "\n")
+		lineH := f.LineHeight()
+		for i, line := range lines {
+			if line == "" {
+				continue
+			}
+			runs, err := f.ShapedText(line)
+			if err != nil {
+				break
+			}
+			d.c.DrawShapedRuns(runs, x, y+float32(i)*lineH, mf, mp)
+			if i == len(lines)-1 {
+				return
+			}
+		}
+	}
+	d.c.DrawText(text, x, y, mf, mp)
 }
 
 // scaledFont caches the scaled variant: a density-scaled frame would otherwise
