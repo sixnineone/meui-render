@@ -37,7 +37,12 @@ func mgPaint(p *Paint) *mobilegles.Paint {
 		return nil
 	}
 	mp := mobilegles.NewPaint()
-	mp.SetColor(mobilegles.Color(p.Color()))
+	// Colour filter (RENDER-3): the matrix is applied to the paint
+	// colour at this single seam, so every GL draw path (shapes,
+	// text tint, image tint) inherits it. Channel mixing on textured
+	// images needs a shader uniform (generated-shader work) — shapes
+	// and tints are exact today.
+	mp.SetColor(mobilegles.Color(p.FilteredColor()))
 	mp.SetStyle(p.Style())
 	mp.SetStrokeWidth(p.StrokeWidth())
 	mp.SetStrokeCap(mobilegles.StrokeCap(p.StrokeCap()))
