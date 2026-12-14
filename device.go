@@ -51,6 +51,9 @@ func mgPaint(p *Paint) *mobilegles.Paint {
 	mp.SetAntialias(p.Antialias())
 	mp.SetGlobalAlpha(p.GlobalAlpha())
 	mp.SetBlendMode(mobilegles.BlendMode(p.BlendMode()))
+	if p.HasColorMatrix() {
+		mp.SetColorMatrix(p.ColorMatrix())
+	}
 	g := p.Gradient()
 	if len(g.Stops) > 0 {
 		stops := make([]mobilegles.GradientStop, len(g.Stops))
